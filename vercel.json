@@ -2,14 +2,22 @@
   "version": 2,
   "builds": [
     {
+      "src": "client/index.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "server/server.js",
       "use": "@vercel/node"
     }
   ],
   "routes": [
     {
+      "src": "/api/(.*)",  
+      "dest": "/server/server.js"  
+    },
+    {
       "src": "/(.*)",
-      "dest": "server/server.js"
+      "dest": "/client/index.html"
     }
   ]
 }
